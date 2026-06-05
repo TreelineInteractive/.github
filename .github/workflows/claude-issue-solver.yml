@@ -2,13 +2,19 @@ name: Claude Issue Solver (Reusable)
 
 on:
   workflow_call:
+    inputs:
+      runner-labels:
+        description: 'JSON array of runner labels the solve job runs on.'
+        type: string
+        required: false
+        default: '["self-hosted", "macOS", "X64"]'
     secrets:
       ANTHROPIC_API_KEY:
         required: true
 
 jobs:
   solve:
-    runs-on: [self-hosted, macOS, X64]
+    runs-on: ${{ fromJSON(inputs.runner-labels) }}
     permissions:
       contents: write
       pull-requests: write
